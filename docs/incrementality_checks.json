@@ -1,0 +1,23 @@
+{
+ "parallel_trends": {
+  "orders": {
+   "slope_gap_per_week": 0.027580738562223102,
+   "p_value": 0.7474072276680124
+  },
+  "gmv": {
+   "slope_gap_per_week": 44.03795198945536,
+   "p_value": 0.4869249683084879
+  }
+ },
+ "randomisation_p": {
+  "orders": [
+   0.007936507936507936,
+   126
+  ],
+  "gmv": [
+   0.015873015873015872,
+   126
+  ]
+ },
+ "incremental_share_of_attributed_orders": 0.2115832350547676
+}

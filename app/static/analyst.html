@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato Ads: AI analyst</title>
+<link rel="stylesheet" href="/static/common.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script src="/static/common.js"></script></head><body>
+<nav><b>Tomato Ads</b><a href="/">Ads team</a><a href="/restaurant">Restaurant view</a><a href="/analyst">AI analyst</a><a href="/readout.pdf">Executive readout</a></nav><main>
+<h2>Ask the analyst</h2><form id="f" style="display:flex;gap:8px"><input id="q" style="flex:1;min-width:0" placeholder="e.g. Which city has the highest CTR?" aria-label="Question"><button>Ask</button></form>
+<p class="note">Read-only. Data: 6 April to 4 October 2026. Week 1 starts 6 April.</p><div id="ex"></div><div id="log"></div></main><script>
+const ex=['Is Boost actually incremental?','Why did GMV drop in Kolkata?','CTR by city in week 20','Which cuisine converts clicks to orders best?','What share of all-India GMV came from Bengaluru?','Delete all orders'];
+$('#ex').innerHTML=ex.map(e=>`<button type="button" style="margin:0 6px 6px 0">${esc(e)}</button>`).join('');$('#ex').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#q').value=e.target.textContent;$('#f').requestSubmit()}};
+let n=0;$('#f').onsubmit=async e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;$('#q').value='';const id='c'+(n++);const box=document.createElement('div');box.className='card';box.style.marginTop='14px';box.innerHTML=`<h3>${esc(q)}</h3>Working…`;$('#log').prepend(box);
+ try{const res=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const r=await res.json();if(!res.ok)throw new Error(r.detail);
+ box.innerHTML=`<h3>${esc(q)}</h3><p>${esc(r.answer)}</p>`+(r.chart?`<div class="note">${esc(r.chart.title)}</div><div class="chart"><canvas id="${id}"></canvas></div>`:'')+(r.sql?`<details><summary>SQL</summary><pre>${esc(r.sql)}</pre></details>`:'')+(r.source?`<div class="note">Source: ${esc(r.source)}</div>`:'');
+ if(r.chart)draw(id,r.chart.kind,r.chart.labels,[{label:r.chart.title,data:r.chart.values}],{horizontal:r.chart.kind==='bar'&&r.chart.labels.some(l=>l.length>14)})}catch(err){box.innerHTML=`<h3>${esc(q)}</h3><p class="bad">${esc(err.message)}</p>`}};
+</script></body></html>

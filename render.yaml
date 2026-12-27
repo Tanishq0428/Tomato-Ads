@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: tomato-ads
+    runtime: docker
+    healthCheckPath: /api/health
+    envVars:
+      - key: ANTHROPIC_API_KEY   # optional: enables free-form questions
+        sync: false

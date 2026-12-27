@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tomato Ads: your Boost results</title>
+<link rel="stylesheet" href="/static/common.css"><script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script src="/static/common.js"></script></head><body>
+<nav><b>Tomato Ads</b><a href="/">Ads team</a><a href="/restaurant">Restaurant view</a><a href="/analyst">AI analyst</a><a href="/readout.pdf">Executive readout</a></nav><main>
+<h2>Your Boost results</h2><select id="r" aria-label="Restaurant"></select> <span class="note">In production this page would open only for the signed-in restaurant.</span>
+<div class="tiles" id="tiles" style="margin-top:14px"></div><div class="card" style="margin-top:14px" id="verdict"></div><div class="grid" style="margin-top:14px"><div class="card"><h3>Your weekly orders</h3><div class="chart"><canvas id="orders" role="img" aria-label="Your weekly orders"></canvas></div><div class="note">Includes orders you would have got without ads.</div></div><div class="card"><h3>Weekly: what you paid and food value credited to ads (₹)</h3><div class="chart"><canvas id="money" role="img" aria-label="Weekly: what you paid and food value credited to ads (₹)"></canvas></div><div class="note"></div></div></div></main><script>
+const q=new URLSearchParams(location.search).get('id');
+fetch('/api/restaurants').then(r=>r.json()).then(l=>{$('#r').innerHTML=l.map(x=>`<option value="${esc(x.restaurant_id)}">${esc(x.city)}: ${esc(x.name)}</option>`).join('');if(q)$('#r').value=q;$('#r').onchange=load;load()});
+function load(){fetch('/api/restaurant/'+encodeURIComponent($('#r').value)).then(r=>r.json()).then(d=>{
+ const W=d.weekly, L=W.slice(-4), s=k=>L.reduce((a,x)=>a+x[k],0), o=d.overall_estimate, share=o.inc_orders/o.attr_orders;
+ $('#tiles').innerHTML=[['You paid, last 4 weeks',inr(s('spend'))],['Clicks',s('clicks').toLocaleString('en-IN')],['Orders after an ad click',s('attr_orders')],['Of those, likely extra',Math.round(s('attr_orders')*share),'estimate from all advertisers'],['Billed above your daily budget',inr(W.reduce((a,x)=>a+x.over_budget,0)),'all 26 weeks']].map(t=>`<div class="card tile"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="k">${t[2]||''}</div></div>`).join('');
+ const c=d.cuisine_estimate;
+ $('#verdict').innerHTML=`<h3>What this means for you</h3>Across advertisers, about <b>${Math.round(share*100)} of every 100</b> orders credited to Boost are orders you would not otherwise have had. Each ₹1 of ads brings roughly <b>₹${o.iroas.toFixed(2)}</b> of extra food sales (likely range ₹${o.iroas_lo.toFixed(2)} to ₹${o.iroas_hi.toFixed(2)}).`+(c?` For ${esc(c.segment)} restaurants the estimate is ₹${c.iroas.toFixed(2)} (range ₹${c.iroas_lo.toFixed(2)} to ₹${c.iroas_hi.toFixed(2)}).`:'')+` <p class="note">These are group estimates, not a measurement of your restaurant alone.</p>`;
+ const wk=W.map(x=>'W'+x.week_no);
+ draw('orders','line',wk,[{label:'All orders',data:W.map(x=>x.orders)},{label:'Credited to ads',data:W.map(x=>x.attr_orders)}]);
+ draw('money','line',wk,[{label:'You paid',data:W.map(x=>x.spend)},{label:'Credited food value',data:W.map(x=>x.attr_gmv)}]);
+})}
+</script></body></html>

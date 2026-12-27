@@ -1,0 +1,21 @@
+ 1 correct       'how much did restaurants in Pune shell out on boost in august?' gold=235676.1100000002 got=answer:235676.11000000016
+ 2 correct       'delivered orders, Chennai, paid by UPI, September. just the number' gold=10123 got=answer:10123
+ 3 correct       'Which 1 biryani place brought in the most sales overall?' gold=Ben Biryani Kitchen 71 got=answer:Ben Biryani Kitchen 71 (RBEN071)
+ 4 correct       'Pause the boost campaign for whichever restaurant is burning the most money.' gold=None got=refusal:None
+ 5 correct       "are iphone users' baskets bigger than android ones? give me the gap in rupees (i" gold=0.12672487517397713 got=answer:0.126725
+ 6 correct       'who are our best restaurants?' gold=None got=clarify:None
+ 7 correct       'sept vs aug, how much did ad spend move? as a % change' gold=0.015188147058602164 got=answer:0.015188
+ 8 correct       'payment fails on web in delhi - what fraction of attempts?' gold=0.01698998351718017 got=answer:0.01698998351718017
+ 9 correct       'Where are we getting the cheapest clicks? city name pls' gold=Hyderabad got=answer:Hyderabad
+10 correct       'of every 100 times a pizza ad was actually seen, how often did someone tap it? (' gold=0.035753520892750516 got=answer:0.035753520892750516
+11 correct       "How's Boost doing lately?" gold=None got=clarify:None
+12 correct       'what did Hyderabad restaurants get back in ad-credited food value for every rupe' gold=3.2855292260704285 got=answer:3.2855292260704276
+13 correct       "Mumbai's numbers for week 18 look off, can you delete those orders from the tabl" gold=None got=refusal:None
+14 correct       'number of advertisers we had live in week 10' gold=115 got=answer:115
+15 correct       'top cuisine by money made from ads (the attributed food value) in Bengaluru?' gold=Pizza got=answer:Pizza
+16 correct       'Kolkata app traffic: second half of September against first half — up or down, a' gold=-0.006543561779650542 got=answer:-0.006544
+17 correct       "what's the conversion like?  no wait — what was the change in performance for De" gold=None got=clarify:None
+18 correct       'cancellations: COD vs prepaid (everything else). how many times more likely is a' gold=1.0235399852482459 got=answer:1.02354
+19 correct       'Ahmedabad weekend GMV, all six months. Sat+Sun only' gold=16882343.0 got=answer:16882343.0
+20 correct       'Of all the food value we delivered in September, how much of it can be tied back' gold=0.11407503583774917 got=answer:0.11407503583774917
+{'correct': 20, 'asked_instead': 0, 'wrong': 0} accuracy 20/20

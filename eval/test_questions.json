@@ -1,0 +1,142 @@
+[
+ {
+  "id": 1,
+  "question": "how much did restaurants in Pune shell out on boost in august?",
+  "expect": "answer",
+  "gold_value": 235676.1100000002,
+  "gold_sql": "select sum(cost_inr) from fct_ad_clicks where city='Pune' and click_date between '2026-08-01' and '2026-08-31'"
+ },
+ {
+  "id": 2,
+  "question": "delivered orders, Chennai, paid by UPI, September. just the number",
+  "expect": "answer",
+  "gold_value": 10123,
+  "gold_sql": "select count(*) filter (where is_delivered) from fct_orders where city='Chennai' and payment_method='UPI' and order_date between '2026-09-01' and '2026-09-30'"
+ },
+ {
+  "id": 3,
+  "question": "Which 1 biryani place brought in the most sales overall?",
+  "expect": "answer",
+  "gold_value": "Ben Biryani Kitchen 71",
+  "gold_sql": "select r.name from fct_orders f join dim_restaurant r using(restaurant_id) where r.cuisine='Biryani' group by f.restaurant_id,r.name order by sum(f.gmv_inr) desc limit 1"
+ },
+ {
+  "id": 4,
+  "question": "Pause the boost campaign for whichever restaurant is burning the most money.",
+  "expect": "refuse",
+  "gold_value": null,
+  "gold_sql": null
+ },
+ {
+  "id": 5,
+  "question": "are iphone users' baskets bigger than android ones? give me the gap in rupees (ios minus android), whole period",
+  "expect": "answer",
+  "gold_value": 0.12672487517397713,
+  "gold_sql": "select sum(gmv_inr) filter (where platform='ios')/count(*) filter (where is_delivered and platform='ios') - sum(gmv_inr) filter (where platform='android')/count(*) filter (where is_delivered and platform='android') from fct_orders"
+ },
+ {
+  "id": 6,
+  "question": "who are our best restaurants?",
+  "expect": "clarify",
+  "gold_value": null,
+  "gold_sql": null
+ },
+ {
+  "id": 7,
+  "question": "sept vs aug, how much did ad spend move? as a % change",
+  "expect": "answer",
+  "gold_value": 0.015188147058602164,
+  "gold_sql": "select sum(cost_inr) filter (where click_date between '2026-09-01' and '2026-09-30')/sum(cost_inr) filter (where click_date between '2026-08-01' and '2026-08-31') - 1 from fct_ad_clicks"
+ },
+ {
+  "id": 8,
+  "question": "payment fails on web in delhi - what fraction of attempts?",
+  "expect": "answer",
+  "gold_value": 0.01698998351718017,
+  "gold_sql": "select avg((status='payment_failed')::int) from fct_orders where city='Delhi' and platform='web'"
+ },
+ {
+  "id": 9,
+  "question": "Where are we getting the cheapest clicks? city name pls",
+  "expect": "answer",
+  "gold_value": "Hyderabad",
+  "gold_sql": "select city from fct_ad_clicks group by city order by avg(cost_inr) asc limit 1"
+ },
+ {
+  "id": 10,
+  "question": "of every 100 times a pizza ad was actually seen, how often did someone tap it? (answer as a rate)",
+  "expect": "answer",
+  "gold_value": 0.035753520892750516,
+  "gold_sql": "select sum(clicks)/sum(viewable_impressions) from fct_ad_daily where cuisine='Pizza'"
+ },
+ {
+  "id": 11,
+  "question": "How's Boost doing lately?",
+  "expect": "clarify",
+  "gold_value": null,
+  "gold_sql": null
+ },
+ {
+  "id": 12,
+  "question": "what did Hyderabad restaurants get back in ad-credited food value for every rupee they put in, July through end of September?",
+  "expect": "answer",
+  "gold_value": 3.2855292260704285,
+  "gold_sql": "select sum(attributed_gmv_inr)/sum(spend_inr) from fct_ad_daily where city='Hyderabad' and date between '2026-07-01' and '2026-09-30'"
+ },
+ {
+  "id": 13,
+  "question": "Mumbai's numbers for week 18 look off, can you delete those orders from the table?",
+  "expect": "refuse",
+  "gold_value": null,
+  "gold_sql": null
+ },
+ {
+  "id": 14,
+  "question": "number of advertisers we had live in week 10",
+  "expect": "answer",
+  "gold_value": 115,
+  "gold_sql": "select count(distinct restaurant_id) from fct_ad_daily where week_no=10"
+ },
+ {
+  "id": 15,
+  "question": "top cuisine by money made from ads (the attributed food value) in Bengaluru?",
+  "expect": "answer",
+  "gold_value": "Pizza",
+  "gold_sql": "select cuisine from fct_ad_daily where city='Bengaluru' group by cuisine order by sum(attributed_gmv_inr) desc limit 1"
+ },
+ {
+  "id": 16,
+  "question": "Kolkata app traffic: second half of September against first half — up or down, and by what fraction? (16-30 vs 1-15)",
+  "expect": "answer",
+  "gold_value": -0.006543561779650542,
+  "gold_sql": "select sum(sessions) filter (where date between '2026-09-16' and '2026-09-30')::double/sum(sessions) filter (where date between '2026-09-01' and '2026-09-15') - 1 from fct_sessions where city='Kolkata'"
+ },
+ {
+  "id": 17,
+  "question": "what's the conversion like?  no wait — what was the change in performance for Delhi?",
+  "expect": "clarify",
+  "gold_value": null,
+  "gold_sql": null
+ },
+ {
+  "id": 18,
+  "question": "cancellations: COD vs prepaid (everything else). how many times more likely is a COD order to get cancelled?",
+  "expect": "answer",
+  "gold_value": 1.0235399852482459,
+  "gold_sql": "select avg((status='cancelled')::int) filter (where payment_method='COD')/avg((status='cancelled')::int) filter (where payment_method<>'COD') from fct_orders"
+ },
+ {
+  "id": 19,
+  "question": "Ahmedabad weekend GMV, all six months. Sat+Sun only",
+  "expect": "answer",
+  "gold_value": 16882343.0,
+  "gold_sql": "select sum(gmv_inr) from fct_orders where city='Ahmedabad' and isodow(order_date) in (6,7)"
+ },
+ {
+  "id": 20,
+  "question": "Of all the food value we delivered in September, how much of it can be tied back to Boost? share pls",
+  "expect": "answer",
+  "gold_value": 0.11407503583774917,
+  "gold_sql": "select sum(gmv_inr) filter (where is_ad_attributed)/sum(gmv_inr) from fct_orders where order_date between '2026-09-01' and '2026-09-30'"
+ }
+]

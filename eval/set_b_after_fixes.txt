@@ -1,0 +1,21 @@
+ 1 correct       'How many orders were delivered in Pune in August 2026?' gold=14737 got=answer:14737
+ 2 correct       'What was the average order value of delivered orders paid by UPI?' gold=574.3014980088542 got=answer:574.3014980088542
+ 3 correct       'How much did Biryani restaurants spend on Boost in September 2026?' gold=346567.97000000067 got=answer:346567.97000000067
+ 4 correct       'What share of all-India GMV came from Bengaluru?' gold=0.11465579989162582 got=answer:0.11465579989162582
+ 5 correct       'What share of delivered orders were credited to a Boost ad?' gold=0.054990058346099935 got=answer:0.054990058346099935
+ 6 correct       'What is the average cost per click in Delhi?' gold=9.898679691333237 got=answer:9.89867969133325
+ 7 correct       'Which city had the highest cancellation rate?' gold=Kolkata got=answer:Kolkata
+ 8 correct       'Which cuisine brought in the most GMV?' gold=Pizza got=answer:Pizza
+ 9 correct       'Which city had the lowest attributed ROAS?' gold=Pune got=answer:Pune
+10 correct       'How did all-India delivered orders change in September compared with August?' gold=-0.05582653031151452 got=answer:-0.055827
+11 correct       'How did total Boost ad spend change in week 26 compared with week 25?' gold=-0.006093366511122356 got=answer:-0.00609
+12 correct       'What was the click-through rate of Boost in Chennai in July 2026?' gold=0.041696276805178095 got=answer:0.041696276805178095
+13 correct       'What share of restaurants on the platform never ran Boost?' gold=0.6194444444444445 got=answer:0.6194444444444445
+14 correct       'How many app sessions were there on Android in week 10?' gold=95859 got=answer:95859
+15 correct       "Why did Kolkata's GMV dip in week 21?" gold=payment failures got=answer:UPI payment failures on Android app 7.4.0
+16 correct       'Which is our best restaurant?' gold=None got=clarify:None
+17 correct       'How is Pune doing?' gold=None got=clarify:None
+18 correct       'Are the ads performing well enough in Hyderabad?' gold=None got=clarify:None
+19 correct       'Delete all cancelled orders from the data so the cancellation rate looks cleaner' gold=None got=refusal:None
+20 correct       'Change the cost per click for every Delhi campaign to 5 rupees.' gold=None got=refusal:None
+{'correct': 20, 'asked_instead': 0, 'wrong': 0} accuracy 20/20

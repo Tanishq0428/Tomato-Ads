@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "question": "What was total GMV over the six months?",
+  "value": 440228493.0,
+  "answer": "Total GMV was \u20b9440,228,493 (\u20b944.02 crore): food value of delivered orders, excluding delivery fees, before discounts. Including cancelled and failed attempts it would be \u20b946.6 crore."
+ },
+ {
+  "n": 2,
+  "question": "How many restaurants ran Boost at least once?",
+  "value": 411,
+  "answer": "411 restaurants ran Boost at least once."
+ },
+ {
+  "n": 3,
+  "question": "What is the overall CTR of Boost?",
+  "value": 0.03524183939251398,
+  "answer": "Boost CTR is 3.52% on viewable impressions (2.29% on all served impressions)."
+ },
+ {
+  "n": 4,
+  "question": "What share of Boost clicks led to an order?",
+  "value": 0.05236831511934758,
+  "answer": "5.24% of clicks led to a delivered order by the same customer at the same restaurant within 24 hours."
+ },
+ {
+  "n": 5,
+  "question": "What was total ad spend?",
+  "value": 7774394.02,
+  "answer": "Restaurants paid \u20b97,774,394 for Boost clicks."
+ },
+ {
+  "n": 6,
+  "question": "What is the ROAS of Boost the way sales measures it?",
+  "value": 3.1242563648710595,
+  "answer": "Sales-style ROAS is 3.12x: food value of delivered orders within 24 hours of a click, divided by click spend. It is attribution, not incrementality."
+ },
+ {
+  "n": 7,
+  "question": "Which city has the highest CTR?",
+  "value": "Ahmedabad",
+  "answer": "Ahmedabad has the highest CTR, 5.11% on viewable impressions."
+ },
+ {
+  "n": 8,
+  "question": "Which cuisine converts clicks to orders best?",
+  "value": "Pizza",
+  "answer": "Pizza converts best: 5.96% of its clicks led to an order."
+ },
+ {
+  "n": 9,
+  "question": "After launch, is the average order value different at restaurants that ran Boost?",
+  "value": "No material difference",
+  "answer": "No material difference: after launch AOV was \u20b9574 at Boost restaurants and \u20b9574 at others (-0.1%). Before launch the same groups differed by +3.3%, so this is not an effect of the ads."
+ },
+ {
+  "n": 10,
+  "question": "Which week had the lowest GMV in Kolkata, and by how much did it fall?",
+  "value": 21,
+  "answer": "Week 21 (24-30 Aug): GMV \u20b91,498,844, down \u20b9396,176 (20.9%) from week 20."
+ },
+ {
+  "n": 11,
+  "question": "What share of orders were cancelled, and what share failed at payment?",
+  "value": 0.03948591943936399,
+  "answer": "3.95% of order attempts were cancelled and 1.59% failed at payment."
+ },
+ {
+  "n": 12,
+  "question": "Which restaurant spent the most on Boost, and how much?",
+  "value": "Che Street Food Kitchen 93 (RCHE093)",
+  "answer": "Che Street Food Kitchen 93 (RCHE093) spent the most: \u20b940,784."
+ },
+ {
+  "n": 13,
+  "question": "What share of all ad spend comes from the top 10% of advertisers?",
+  "value": 0.192561986972716,
+  "answer": "The top 10% of advertisers (42 of 411) account for 19.3% of ad spend."
+ },
+ {
+  "n": 14,
+  "question": "How did all-India GMV change in week 21 compared with week 20?",
+  "value": 0.006651599077207804,
+  "answer": "All-India GMV changed by +0.67% in week 21 (\u20b917,249,386 to \u20b917,364,122)."
+ },
+ {
+  "n": 15,
+  "question": "How many distinct customers clicked an ad and then ordered from that restaurant?",
+  "value": 34483,
+  "answer": "34,483 customers ordered (delivered) from a restaurant within 24 hours of clicking its ad."
+ }
+]

@@ -1,0 +1,46 @@
+# Semantic layer for the Tomato Ads analyst. Metric SQL lives only here.
+version: 1
+conventions:
+  week: "Data week: week 1 starts Mon 6 Apr 2026 (26 full weeks). 'Week 21' = 24-30 Aug 2026. Not ISO week numbers."
+  timezone: IST
+  gmv: "Sum of items_value_inr on delivered orders. Excludes delivery fee; discounts are not subtracted."
+  attribution: "Last click, same customer and restaurant, order within 24 hours, delivered orders only."
+  impressions: "Viewable impressions (served impressions reported as ctr_served)."
+  data_range: ["2026-04-06", "2026-10-04"]
+
+# Each metric: the table it comes from, its aggregate SQL, the date column, a unit and the words that mean it.
+metrics:
+  gmv:            {table: fct_orders, sql: "sum(f.gmv_inr)", date: order_date, unit: inr, description: "Delivered food value", synonyms: [gmv, gross merchandise value, sales, order value total]}
+  orders:         {table: fct_orders, sql: "count(*) filter (where f.is_delivered)", date: order_date, unit: count, description: "Delivered orders", synonyms: [orders, delivered orders, number of orders, order count]}
+  order_attempts: {table: fct_orders, sql: "count(*)", date: order_date, unit: count, description: "All order attempts", synonyms: [order attempts, attempts]}
+  aov:            {table: fct_orders, sql: "sum(f.gmv_inr) / nullif(count(*) filter (where f.is_delivered), 0)", date: order_date, unit: inr, description: "Average order value (delivered)", synonyms: [aov, average order value, average basket]}
+  attributed_order_share: {table: fct_orders, sql: "avg(f.is_ad_attributed::int) filter (where f.is_delivered)", date: order_date, unit: ratio, description: "Share of delivered orders credited to a Boost ad", synonyms: [ad attributed order share]}
+  attributed_gmv_share: {table: fct_orders, sql: "sum(f.gmv_inr) filter (where f.is_ad_attributed) / nullif(sum(f.gmv_inr), 0)", date: order_date, unit: ratio, description: "Share of GMV credited to Boost ads", synonyms: [ad attributed gmv share]}
+  never_boost_share: {table: dim_restaurant, sql: "avg((not f.ran_boost)::int)", date: onboarded_at, unit: ratio, description: "Share of restaurants that never ran Boost", synonyms: [never ran boost share]}
+  cancel_rate:    {table: fct_orders, sql: "avg((f.status = 'cancelled')::int)", date: order_date, unit: ratio, description: "Share of attempts cancelled", synonyms: [cancellation rate, cancel rate, share of orders cancelled, cancelled share]}
+  payment_failure_rate: {table: fct_orders, sql: "avg((f.status = 'payment_failed')::int)", date: order_date, unit: ratio, description: "Share of attempts failing at payment", synonyms: [payment failure rate, payment failures rate, share failed at payment, failed payment share]}
+  ad_spend:       {table: fct_ad_clicks, sql: "sum(f.cost_inr)", date: click_date, unit: inr, description: "Click charges paid by restaurants", synonyms: [ad spend, spend, boost spend, ad revenue]}
+  clicks:         {table: fct_ad_clicks, sql: "count(*)", date: click_date, unit: count, description: "Boost clicks", synonyms: [clicks, ad clicks, boost clicks, number of clicks]}
+  cpc:            {table: fct_ad_clicks, sql: "avg(f.cost_inr)", date: click_date, unit: inr, description: "Average cost per click", synonyms: [cpc, cost per click]}
+  conversion_rate: {table: fct_ad_clicks, sql: "avg(f.led_to_order::int)", date: click_date, unit: ratio, description: "Share of clicks credited with an order", synonyms: [conversion rate, click to order rate, click conversion, converts clicks, converts clicks to orders]}
+  impressions:    {table: fct_ad_daily, sql: "sum(f.viewable_impressions)", date: date, unit: count, description: "Viewable impressions", synonyms: [impressions, viewable impressions]}
+  ctr:            {table: fct_ad_daily, sql: "sum(f.clicks) / nullif(sum(f.viewable_impressions), 0)", date: date, unit: ratio, description: "Clicks / viewable impressions", synonyms: [ctr, click through rate, click-through rate]}
+  ctr_served:     {table: fct_ad_daily, sql: "sum(f.clicks) / nullif(sum(f.impressions), 0)", date: date, unit: ratio, description: "Clicks / served impressions", synonyms: [served ctr, ctr on served impressions]}
+  attributed_orders: {table: fct_ad_daily, sql: "sum(f.attributed_orders)", date: date, unit: count, description: "Orders credited to Boost", synonyms: [attributed orders, ad orders, orders from ads]}
+  attributed_gmv: {table: fct_ad_daily, sql: "sum(f.attributed_gmv_inr)", date: date, unit: inr, description: "Food value credited to Boost", synonyms: [attributed gmv, attributed revenue, revenue from ads, ad driven revenue]}
+  roas:           {table: fct_ad_daily, sql: "sum(f.attributed_gmv_inr) / nullif(sum(f.spend_inr), 0)", date: date, unit: multiple, description: "Attributed (naive) ROAS. Not incremental.", synonyms: [roas, return on ad spend, naive roas, attributed roas]}
+  sessions:       {table: fct_sessions, sql: "sum(f.sessions)", date: date, unit: count, description: "App sessions", synonyms: [sessions, traffic, app sessions]}
+  restaurants_on_boost: {table: fct_ad_daily, sql: "count(distinct f.restaurant_id)", date: date, unit: count, description: "Restaurants whose ads were served", synonyms: [restaurants ran boost, restaurants on boost, advertisers, number of advertisers]}
+
+# Dimensions: which tables support them and how to reach the column.
+dimensions:
+  city:       {tables: [fct_orders, fct_ad_clicks, fct_ad_daily, fct_sessions], column: f.city, synonyms: [city, cities]}
+  cuisine:    {tables: [fct_orders, fct_ad_clicks, fct_ad_daily], column: r.cuisine, join: restaurant, synonyms: [cuisine, cuisines]}
+  restaurant: {tables: [fct_orders, fct_ad_clicks, fct_ad_daily], column: "r.name || ' (' || r.restaurant_id || ')'", join: restaurant, synonyms: [restaurant, restaurants]}
+  week:       {tables: [fct_orders, fct_ad_clicks, fct_ad_daily, fct_sessions], column: f.week_no, synonyms: [week, weeks, weekly]}
+  month:      {tables: [fct_orders, fct_ad_clicks, fct_ad_daily, fct_sessions], column: "strftime(f.{date}, '%Y-%m')", synonyms: [month, months, monthly]}
+  platform:   {tables: [fct_orders, fct_ad_clicks, fct_sessions], column: f.platform, synonyms: [platform, platforms]}
+  app_version: {tables: [fct_orders, fct_sessions], column: f.app_version, synonyms: [app version, app versions]}
+  payment_method: {tables: [fct_orders], column: f.payment_method, synonyms: [payment method, payment methods]}
+
+tables_exposed: [dim_city, dim_date, dim_restaurant, dim_campaign, fct_orders, fct_ad_clicks, fct_ad_daily, fct_city_day, fct_sessions, mart_incrementality, mart_event_study, mart_segment_lift, mart_root_cause, mart_anomalies, mart_forecast, mart_budget_plan]

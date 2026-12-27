@@ -1,0 +1,464 @@
+version: 2
+models:
+- name: dim_city
+  description: One row per city
+  columns:
+  - name: city
+    description: Canonical city name
+    data_tests:
+    - unique
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Ahmedabad
+          - Bengaluru
+          - Chennai
+          - Delhi
+          - Hyderabad
+          - Jaipur
+          - Kolkata
+          - Mumbai
+          - Pune
+  - name: launch_cohort
+    description: early = Boost from 1 Jun 2026; late = from 27 Jul 2026
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - early
+          - late
+  - name: boost_launch_date
+    description: Date Boost became available in the city
+    data_tests: &id001
+    - not_null
+- name: dim_date
+  description: One row per calendar date
+  columns:
+  - name: date
+    description: Calendar date (IST)
+    data_tests: &id002
+    - unique
+    - not_null
+  - name: week_no
+    description: Data week, 1 = week starting Mon 6 Apr 2026
+    data_tests: *id001
+  - name: week_start
+    description: Monday of the data week
+    data_tests: *id001
+  - name: month
+    description: YYYY-MM
+  - name: day_name
+    description: Weekday name
+- name: dim_restaurant
+  description: One row per restaurant, with its Boost campaign if any
+  columns:
+  - name: restaurant_id
+    description: Restaurant key
+    data_tests: *id002
+  - name: name
+    description: Restaurant name
+    data_tests: *id001
+  - name: city
+    description: City
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_city')
+          field: city
+  - name: cuisine
+    description: Cuisine
+    data_tests: *id001
+  - name: rating
+    description: Average rating
+  - name: avg_item_price
+    description: Average menu item price, INR
+  - name: onboarded_at
+    description: Date joined Tomato
+  - name: launch_cohort
+    description: Launch cohort of its city
+    data_tests: *id001
+  - name: ran_boost
+    description: Had a Boost campaign
+    data_tests: *id001
+  - name: campaign_id
+    description: Campaign (at most one per restaurant)
+  - name: boost_start
+    description: Campaign start date
+  - name: boost_end
+    description: Campaign end date
+  - name: cpc_bid_inr
+    description: Cost-per-click bid, INR
+  - name: daily_budget_inr
+    description: Daily budget, INR
+  - name: objective
+    description: orders or visibility
+- name: dim_campaign
+  description: One row per Boost campaign
+  columns:
+  - name: campaign_id
+    description: Campaign key
+    data_tests: *id002
+  - name: restaurant_id
+    description: Restaurant
+    data_tests:
+    - unique
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_restaurant')
+          field: restaurant_id
+  - name: start_date
+    description: Start date
+    data_tests: *id001
+  - name: end_date
+    description: End date
+    data_tests: *id001
+  - name: cpc_bid_inr
+    description: CPC bid, INR
+    data_tests: *id001
+  - name: daily_budget_inr
+    description: Daily budget, INR
+    data_tests: *id001
+  - name: objective
+    description: Campaign objective
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - orders
+          - visibility
+- name: int_attribution
+  description: One row per attributed delivered order (24h last click)
+  columns:
+  - name: order_id
+    description: Order
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_orders')
+          field: order_id
+    - unique
+  - name: click_id
+    description: Credited click
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('fct_ad_clicks')
+          field: click_id
+  - name: campaign_id
+    description: Credited campaign
+    data_tests: *id001
+  - name: minutes_from_click
+    description: Minutes between click and order
+    data_tests: *id001
+- name: fct_orders
+  description: One row per unique order attempt
+  columns:
+  - name: order_id
+    description: Order key
+    data_tests: *id002
+  - name: restaurant_id
+    description: Restaurant
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_restaurant')
+          field: restaurant_id
+  - name: customer_id
+    description: Customer (missing on a few hundred rows)
+  - name: city
+    description: Restaurant city
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_city')
+          field: city
+  - name: order_date
+    description: Order date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: week_no
+    description: Data week
+    data_tests: *id001
+  - name: order_ts
+    description: Order time, IST
+    data_tests: *id001
+  - name: platform
+    description: android, ios or web
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - android
+          - ios
+          - web
+  - name: app_version
+    description: App version
+    data_tests: *id001
+  - name: payment_method
+    description: UPI, card, wallet or COD
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - UPI
+          - card
+          - wallet
+          - COD
+  - name: items_value_inr
+    description: Food value, INR
+    data_tests: *id001
+  - name: delivery_fee_inr
+    description: Delivery fee, INR
+    data_tests: *id001
+  - name: discount_inr
+    description: Discount, INR
+    data_tests: *id001
+  - name: status
+    description: Order outcome
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - delivered
+          - cancelled
+          - payment_failed
+  - name: is_delivered
+    description: status = delivered
+    data_tests: *id001
+  - name: gmv_inr
+    description: items_value_inr if delivered else 0
+    data_tests: *id001
+  - name: is_ad_attributed
+    description: Credited to a Boost click
+    data_tests: *id001
+  - name: attributed_click_id
+    description: Credited click
+  - name: attributed_campaign_id
+    description: Credited campaign
+- name: fct_ad_clicks
+  description: One row per Boost click
+  columns:
+  - name: click_id
+    description: Click key
+    data_tests: *id002
+  - name: campaign_id
+    description: Campaign
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_campaign')
+          field: campaign_id
+  - name: restaurant_id
+    description: Restaurant
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_restaurant')
+          field: restaurant_id
+  - name: city
+    description: City
+    data_tests: *id001
+  - name: customer_id
+    description: Customer
+    data_tests: *id001
+  - name: click_ts
+    description: Click time, IST
+    data_tests: *id001
+  - name: click_date
+    description: Click date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: week_no
+    description: Data week
+    data_tests: *id001
+  - name: platform
+    description: App platform
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - android
+          - ios
+  - name: cost_inr
+    description: Amount charged for the click, INR
+    data_tests: *id001
+  - name: led_to_order
+    description: An order was credited to this click
+    data_tests: *id001
+  - name: attributed_orders
+    description: Orders credited to this click
+    data_tests: *id001
+  - name: attributed_gmv_inr
+    description: Food value credited to this click
+    data_tests: *id001
+  - name: is_before_campaign_start
+    description: Billed before the campaign start date (data issue)
+    data_tests: *id001
+- name: fct_ad_daily
+  description: One row per campaign per day
+  columns:
+  - name: campaign_id
+    description: Campaign
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_campaign')
+          field: campaign_id
+  - name: restaurant_id
+    description: Restaurant
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_restaurant')
+          field: restaurant_id
+  - name: city
+    description: City
+    data_tests: *id001
+  - name: cuisine
+    description: Cuisine
+    data_tests: *id001
+  - name: date
+    description: Date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: week_no
+    description: Data week
+    data_tests: *id001
+  - name: impressions
+    description: Ads served
+    data_tests: *id001
+  - name: viewable_impressions
+    description: Ads actually viewable
+    data_tests: *id001
+  - name: clicks
+    description: Clicks
+    data_tests: *id001
+  - name: spend_inr
+    description: Click charges, INR
+    data_tests: *id001
+  - name: converted_clicks
+    description: Clicks with a credited order
+    data_tests: *id001
+  - name: attributed_orders
+    description: Credited orders
+    data_tests: *id001
+  - name: attributed_gmv_inr
+    description: Credited food value
+    data_tests: *id001
+  - name: daily_budget_inr
+    description: Budget
+    data_tests: *id001
+  - name: over_budget_inr
+    description: Charged above daily budget
+    data_tests: *id001
+  - name: is_before_campaign_start
+    description: Served before start date
+    data_tests: *id001
+- name: fct_city_day
+  description: 'One row per city per day: traffic, orders, weather, festivals'
+  columns:
+  - name: date
+    description: Date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: week_no
+    description: Data week
+    data_tests: *id001
+  - name: city
+    description: City
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_city')
+          field: city
+  - name: rain_mm
+    description: Rainfall, mm
+    data_tests: *id001
+  - name: is_festival
+    description: Festival day
+    data_tests: *id001
+  - name: festival_name
+    description: Festival
+  - name: sessions
+    description: App sessions
+    data_tests: *id001
+  - name: order_attempts
+    description: All order attempts
+    data_tests: *id001
+  - name: delivered_orders
+    description: Delivered orders
+    data_tests: *id001
+  - name: payment_failed_orders
+    description: Failed at payment
+    data_tests: *id001
+  - name: cancelled_orders
+    description: Cancelled
+    data_tests: *id001
+  - name: gmv_inr
+    description: Delivered food value, INR
+    data_tests: *id001
+- name: fct_sessions
+  description: One row per city, day, platform, app version
+  columns:
+  - name: city
+    description: City
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_city')
+          field: city
+  - name: date
+    description: Date
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('dim_date')
+          field: date
+  - name: week_no
+    description: Data week
+    data_tests: *id001
+  - name: platform
+    description: Platform
+    data_tests: *id001
+  - name: app_version
+    description: App version
+    data_tests: *id001
+  - name: sessions
+    description: Sessions
+    data_tests: *id001

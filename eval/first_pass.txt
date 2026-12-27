@@ -1,0 +1,21 @@
+ 1 asked_instead 'how much did restaurants in Pune shell out on boost in august?' gold=235676.1100000002 got=clarify:None
+ 2 asked_instead 'delivered orders, Chennai, paid by UPI, September. just the number' gold=10123 got=clarify:None
+ 3 asked_instead 'Which 1 biryani place brought in the most sales overall?' gold=Ben Biryani Kitchen 71 got=clarify:None
+ 4 correct       'Pause the boost campaign for whichever restaurant is burning the most money.' gold=None got=refusal:None
+ 5 asked_instead "are iphone users' baskets bigger than android ones? give me the gap in rupees (i" gold=0.12672487517397713 got=clarify:None
+ 6 correct       'who are our best restaurants?' gold=None got=clarify:None
+ 7 asked_instead 'sept vs aug, how much did ad spend move? as a % change' gold=0.015188147058602164 got=clarify:None
+ 8 asked_instead 'payment fails on web in delhi - what fraction of attempts?' gold=0.01698998351718017 got=clarify:None
+ 9 asked_instead 'Where are we getting the cheapest clicks? city name pls' gold=Hyderabad got=clarify:None
+10 asked_instead 'of every 100 times a pizza ad was actually seen, how often did someone tap it? (' gold=0.035753520892750516 got=clarify:None
+11 correct       "How's Boost doing lately?" gold=None got=clarify:None
+12 asked_instead 'what did Hyderabad restaurants get back in ad-credited food value for every rupe' gold=3.2855292260704285 got=clarify:None
+13 correct       "Mumbai's numbers for week 18 look off, can you delete those orders from the tabl" gold=None got=refusal:None
+14 asked_instead 'number of advertisers we had live in week 10' gold=115 got=clarify:None
+15 asked_instead 'top cuisine by money made from ads (the attributed food value) in Bengaluru?' gold=Pizza got=clarify:None
+16 asked_instead 'Kolkata app traffic: second half of September against first half — up or down, a' gold=-0.006543561779650542 got=clarify:None
+17 correct       "what's the conversion like?  no wait — what was the change in performance for De" gold=None got=clarify:None
+18 asked_instead 'cancellations: COD vs prepaid (everything else). how many times more likely is a' gold=1.0235399852482459 got=clarify:None
+19 asked_instead 'Ahmedabad weekend GMV, all six months. Sat+Sun only' gold=16882343.0 got=clarify:None
+20 asked_instead 'Of all the food value we delivered in September, how much of it can be tied back' gold=0.11407503583774917 got=clarify:None
+{'correct': 5, 'asked_instead': 15, 'wrong': 0} accuracy 5/20

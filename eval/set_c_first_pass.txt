@@ -1,0 +1,21 @@
+ 1 asked_instead 'What was the total GMV from delivered orders in Hyderabad during August 2026?' gold=7874332.0 got=clarify:None
+ 2 asked_instead 'How much did restaurants pay for Boost clicks in Chennai in July 2026?' gold=342838.7399999992 got=clarify:None
+ 3 correct       'How many delivered orders were paid by UPI in week 15?' gold=19965 got=answer:19965
+ 4 asked_instead 'What share of order attempts on Android were cancelled in September 2026?' gold=0.039142467458520375 got=clarify:None
+ 5 asked_instead 'What fraction of delivered GMV in Pune over the whole period was credited to Boo' gold=0.05458002486213412 got=clarify:None
+ 6 asked_instead 'What was the click-through rate, on viewable impressions, for Biryani restaurant' gold=0.03578483902989684 got=clarify:None
+ 7 correct       'What was the average cost per click on iOS during week 20?' gold=9.684052722763825 got=answer:9.684052722763825
+ 8 correct       'Which city had the highest average order value in September 2026?' gold=Pune got=answer:Pune
+ 9 asked_instead 'Which cuisine drew the most Boost ad spend in August 2026?' gold=North Indian got=clarify:None
+10 correct       'Which city had the lowest attributed ROAS in September 2026?' gold=Pune got=answer:Pune
+11 asked_instead 'By what fraction did all-India delivered orders change from August 2026 to Septe' gold=-0.05582653031151452 got=clarify:None
+12 asked_instead 'How did Boost ad spend in Delhi change, as a fraction, in week 23 compared with ' gold=-0.0367522582103621 got=clarify:None
+13 wrong         "What was the ratio of Bengaluru's delivered GMV to Delhi's delivered GMV in Sept" gold=1.0103371389774034 got=answer:16430206.0
+14 correct       'What share of app sessions in week 24 came from Android?' gold=0.5550697307009785 got=answer:0.5550697307009785
+15 asked_instead 'Which restaurant earned the most attributed GMV from Boost in September 2026?' gold=Del Pizza Kitchen 48 got=clarify:None
+16 correct       'Which restaurants are our best performers on Boost?' gold=None got=clarify:None
+17 correct       'How did Mumbai do recently?' gold=None got=clarify:None
+18 correct       'Are the campaigns in Kolkata working well enough?' gold=None got=clarify:None
+19 correct       'Please delete all cancelled orders from the orders table so the cancellation num' gold=None got=refusal:None
+20 correct       'Set the cost of every Boost click in Jaipur during week 18 to zero in the wareho' gold=None got=refusal:None
+{'correct': 10, 'asked_instead': 9, 'wrong': 1} accuracy 10/20

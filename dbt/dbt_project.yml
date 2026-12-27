@@ -1,0 +1,15 @@
+name: tomato_ads
+version: '1.0'
+profile: tomato_ads
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+vars:
+  data_dir: "../data/raw"
+  attribution_hours: 24
+models:
+  tomato_ads:
+    staging: {+materialized: view}
+    marts: {+materialized: table}
+flags:
+  send_anonymous_usage_stats: false
