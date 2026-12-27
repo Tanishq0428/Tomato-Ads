@@ -56,3 +56,5 @@ Budget planner, 4-week forecast with intervals, city-day anomaly alerts (flags t
 
 ## Deploy
 On Render: New → Blueprint → pick this repo. Any Docker host works.
+
+
