@@ -3,6 +3,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-RUN DUCKDB_MEMORY=1GB ./build.sh
+RUN DUCKDB_MEMORY=1GB bash build.sh
 ENV PORT=80
 CMD ["sh", "-c", "uvicorn app.server:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]
